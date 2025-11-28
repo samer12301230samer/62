@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة نشر المحتوى</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* إعدادات عامة */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --background-color: #f4f7f6;
+            --card-background: #ffffff;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+            --coin-color: #ffc107;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --chat-color: #f8f9fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .main-content {
+            flex: 2;
+        }
+
+        .sidebar {
+            flex: 1;
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        /* --- واجهة تسجيل الدخول --- */
+        .login-form {
+            background: var(--card-background);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .login-form h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .avatar-upload {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 1.5rem auto;
+        }
+
+        #avatar-preview {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+        }
+
+        .avatar-upload .upload-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .avatar-upload .upload-btn:hover {
+            background: #0056b3;
+        }
+
+        #avatar-input {
+            display: none;
+        }
+
+        #username-input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        #login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #login-btn:hover {
+            background: #0056b3;
+        }
+
+        /* --- الواجهة الرئيسية --- */
+        #main-app header {
+            background: var(--card-background);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        #main-app header h1 {
+            color: var(--primary-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #header-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+        }
+
+        .coins-display, .wallet-display {
+            background: #fff3cd;
+            color: #856404;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .wallet-display {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .coins-display i, .wallet-display i {
+            color: var(--coin-color);
+        }
+
+        #logout-btn, #wallet-btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #logout-btn:hover, #wallet-btn:hover {
+            background: #5a6268;
+        }
+
+        /* --- قسم النشر --- */
+        .upload-section {
+            background: var(--card-background);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        #post-caption {
+            width: 100%;
+            min-height: 80px;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            margin-bottom: 1rem;
+            resize: vertical;
+        }
+
+        .upload-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        #publish-btn {
+            background: var(--success-color);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        #publish-btn:hover {
+            background: #218838;
+        }
+        
+        #publish-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+
+        /* --- عرض المنشورات --- */
+        .post {
+            background: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .post-username {
+            font-weight: bold;
+        }
+
+        .post-content {
+            margin-bottom: 1rem;
+        }
+
+        .post-media {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .support-btn, .harvest-btn {
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        
+        .support-btn {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .harvest-btn {
+            background: linear-gradient(45deg, #f77062 0%, #fe5196 100%);
+        }
+
+        .support-btn:hover, .harvest-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .support-display {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .support-display span {
+            font-size: 1.5rem;
+            animation: pop-in 0.4s ease-out;
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- شريط الدردشة الجانبي --- */
+        .chat-sidebar {
+            background: var(--card-background);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 70vh;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+        }
+
+        .online-users {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .online-indicator {
+            width: 10px;
+            height: 10px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: var(--chat-color);
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .message-content {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 10px;
+            max-width: 80%;
+            position: relative;
+        }
+
+        .message.own {
+            flex-direction: row-reverse;
+        }
+
+        .message.own .message-content {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+
+        .message-username {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+        }
+
+        .message.own .message-time {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .message-text {
+            margin-bottom: 0.5rem;
+        }
+
+        .message-media {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+        }
+
+        .message-audio {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .message-coins {
+            position: absolute;
+            bottom: -8px;
+            left: 10px;
+            background: var(--coin-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .message.own .message-coins {
+            left: auto;
+            right: 10px;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid var(--border-color);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .chat-input-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            resize: none;
+        }
+
+        .chat-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chat-btn:hover {
+            background: #0056b3;
+        }
+
+        .chat-btn.recording {
+            background: var(--danger-color);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+        }
+
+        .chat-input-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .send-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .send-btn:hover {
+            background: #218838;
+        }
+
+        /* --- النوافذ المنبثقة العامة --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--card-background);
+            margin: 5% auto;
+            padding: 2rem;
+            border: none;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: center;
+            position: relative;
+            animation: slide-down 0.3s ease-out;
+        }
+
+        @keyframes slide-down {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: var(--text-color);
+        }
+
+        /* --- نافذة الدعم --- */
+        .support-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .support-item {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .support-item:hover {
+            background: #e9ecef;
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .support-item .emoji {
+            font-size: 2rem;
+        }
+
+        .support-item .price {
+            font-weight: bold;
+            color: var(--coin-color);
+            margin-top: 0.5rem;
+        }
+        
+        /* --- نافذة المحصول والمحفظة --- */
+        .harvest-details, .wallet-posts-list {
+            margin-top: 1.5rem;
+            text-align: right;
+        }
+        
+        .harvest-details h4, .wallet-posts-list h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .harvest-details .support-display {
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        .wallet-post-item {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .wallet-post-item .post-info {
+            flex-grow: 1;
+        }
+        
+        .wallet-post-item .post-info p {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+        
+        .wallet-post-item .post-earnings {
+            font-weight: bold;
+            color: var(--success-color);
+            margin-left: 1rem;
+        }
+        
+        .withdraw-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .withdraw-btn:hover {
+            background: #218838;
+        }
+        
+        .withdraw-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+
+        /* --- تصميم متجاوب --- */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 1rem;
+                padding: 0.5rem;
+            }
+
+            #main-app header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .user-info {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .post-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- واجهة تسجيل الدخول -->
+<div id="login-container" class="container">
+    <div class="login-form">
+        <h2>تسجيل الدخول</h2>
+        <p>اختر صورة شخصية وأدخل اسمك للبدء</p>
+        <div class="avatar-upload">
+            <img id="avatar-preview" src="https://i.imgur.com/6b1p3fz.png" alt="Avatar">
+            <input type="file" id="avatar-input" accept="image/*">
+            <label for="avatar-input" class="upload-btn"><i class="fas fa-camera"></i></label>
+        </div>
+        <input type="text" id="username-input" placeholder="اسم المستخدم" required>
+        <button id="login-btn">دخول</button>
+    </div>
+</div>
+
+<!-- الواجهة الرئيسية بعد تسجيل الدخول -->
+<div id="main-app" class="container" style="display: none;">
+    <div class="main-content">
+        <header>
+            <h1>منصتي</h1>
+            <div class="user-info">
+                <img id="header-avatar" src="https://i.imgur.com/6b1p3fz.png" alt="User Avatar">
+                <span id="header-username">المستخدم</span>
+                <div class="coins-display">
+                    <i class="fas fa-coins"></i>
+                    <span id="user-coins">0</span>
+                </div>
+                <div class="wallet-display">
+                    <i class="fas fa-wallet"></i>
+                    <span id="user-wallet">0</span>
+                </div>
+                <button id="wallet-btn"><i class="fas fa-piggy-bank"></i> محفظتي</button>
+                <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> خروج</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- قسم نشر المحتوى -->
+            <section class="upload-section">
+                <h2>أنشئ منشوراً جديداً</h2>
+                <textarea id="post-caption" placeholder="ماذا يدور في ذهنك؟"></textarea>
+                <div class="upload-controls">
+                    <input type="file" id="media-input" accept="image/*, video/*" style="display: none;">
+                    <label for="media-input" class="btn-secondary"><i class="fas fa-image"></i> اختر صورة أو فيديو</label>
+                    <span id="file-name">لم يتم اختيار ملف</span>
+                </div>
+                <button id="publish-btn"><i class="fas fa-paper-plane"></i> نشر</button>
+            </section>
+
+            <!-- قسم عرض المنشورات -->
+            <section id="posts-container" class="posts-container">
+                <!-- المنشورات ستظهر هنا ديناميكياً -->
+            </section>
+        </main>
+    </div>
+
+    <!-- شريط الدردشة الجانبي -->
+    <div class="sidebar">
+        <div class="chat-sidebar">
+            <div class="chat-header">
+                <h3>الدردشة</h3>
+                <div class="online-users">
+                    <div class="online-indicator"></div>
+                    <span id="online-count">1</span>
+                </div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <!-- الرسائل ستظهر هنا ديناميكياً -->
+            </div>
+            <div class="chat-input-container">
+                <div class="chat-input-controls">
+                    <input type="file" id="chat-image-input" accept="image/*" style="display: none;">
+                    <button id="chat-image-btn" class="chat-btn"><i class="fas fa-image"></i></button>
+                    <button id="record-btn" class="chat-btn"><i class="fas fa-microphone"></i></button>
+                    <textarea id="chat-input" class="chat-input" placeholder="اكتب رسالتك..." rows="1"></textarea>
+                </div>
+                <div class="chat-input-actions">
+                    <span id="recording-time" style="display: none; color: var(--danger-color);">00:00</span>
+                    <button id="send-btn" class="send-btn"><i class="fas fa-paper-plane"></i> إرسال</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة الدعم المنبثقة -->
+<div id="support-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3>ادعم هذا المنشور</h3>
+        <p>اختر رمزاً لإظهار دعمك (سيتم خصم العملات من رصيدك)</p>
+        <div class="support-items">
+            <!-- سيتم إضافة العناصر ديناميكياً عبر JavaScript -->
+        </div>
+    </div>
+</div>
+
+<!-- نافذة المحصول المنبثقة -->
+<div id="harvest-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3>محصول هذا المنشور</h3>
+        <div class="harvest-details">
+            <h4>التفاعلات:</h4>
+            <div id="harvest-supports" class="support-display">
+                <!-- سيتم إضافة التفاعلات ديناميكياً -->
+            </div>
+            <h4 style="margin-top: 1rem;">إجمالي العملات:</h4>
+            <p id="harvest-total-coins" style="font-size: 1.5rem; font-weight: bold; color: var(--coin-color);">
+                0 <i class="fas fa-coins"></i>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة المحفظة المنبثقة -->
+<div id="wallet-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3>محفظتي</h3>
+        <p>إجمالي الدعم المستلم على جميع منشوراتك</p>
+        <div style="font-size: 1.8rem; font-weight: bold; color: var(--success-color); margin: 1rem 0;">
+            <span id="wallet-total-earnings">0</span> <i class="fas fa-coins"></i>
+        </div>
+        <div class="wallet-posts-list">
+            <h4>منشوراتي:</h4>
+            <div id="wallet-posts-container">
+                <!-- سيتم إضافة منشورات المستخدم ديناميكياً -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // --- إعدادات Firebase ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCSZh5rKmpGeF8jEg1oJMME4rN9ftTr3VY",
+            authDomain: "chatsam333-b049e.firebaseapp.com",
+            databaseURL: "https://chatsam333-b049e-default-rtdb.firebaseio.com",
+            projectId: "chatsam333-b049e",
+            storageBucket: "chatsam333-b049e.firebasestorage.app",
+            messagingSenderId: "109894176505",
+            appId: "1:109894176505:web:996c6082fd7b6cac615c28",
+            measurementId: "G-CSGMQWP22Y"
+        };
+
+        // تهيئة Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        const storage = firebase.storage();
+
+        // --- عناصر الواجهة ---
+        const loginContainer = document.getElementById('login-container');
+        const mainApp = document.getElementById('main-app');
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const walletBtn = document.getElementById('wallet-btn');
+        const usernameInput = document.getElementById('username-input');
+        const avatarInput = document.getElementById('avatar-input');
+        const avatarPreview = document.getElementById('avatar-preview');
+        const headerUsername = document.getElementById('header-username');
+        const headerAvatar = document.getElementById('header-avatar');
+        const userCoinsDisplay = document.getElementById('user-coins');
+        const userWalletDisplay = document.getElementById('user-wallet');
+
+        const publishBtn = document.getElementById('publish-btn');
+        const postCaption = document.getElementById('post-caption');
+        const mediaInput = document.getElementById('media-input');
+        const fileNameSpan = document.getElementById('file-name');
+        const postsContainer = document.getElementById('posts-container');
+
+        const supportModal = document.getElementById('support-modal');
+        const harvestModal = document.getElementById('harvest-modal');
+        const walletModal = document.getElementById('wallet-modal');
+        
+        const modalCloseBtns = document.querySelectorAll('.close-btn');
+        const supportItemsContainer = document.querySelector('.support-items');
+        const harvestSupportsContainer = document.getElementById('harvest-supports');
+        const harvestTotalCoins = document.getElementById('harvest-total-coins');
+        const walletTotalEarnings = document.getElementById('wallet-total-earnings');
+        const walletPostsContainer = document.getElementById('wallet-posts-container');
+
+        // عناصر الدردشة
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const recordBtn = document.getElementById('record-btn');
+        const recordingTime = document.getElementById('recording-time');
+        const chatImageInput = document.getElementById('chat-image-input');
+        const chatImageBtn = document.getElementById('chat-image-btn');
+        const onlineCount = document.getElementById('online-count');
+
+        // --- بيانات التطبيق ---
+        let currentUser = null;
+        let mediaFile = null;
+        let chatImageFile = null;
+        let postsRef = database.ref('posts');
+        let usersRef = database.ref('users');
+        let messagesRef = database.ref('messages');
+        let onlineUsersRef = database.ref('onlineUsers');
+        
+        // متغيرات التسجيل الصوتي
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordingStartTime = null;
+        let recordingInterval = null;
+        let isRecording = false;
+
+        // --- بيانات الرموز المتاحة للدعم ---
+        const supportItems = [
+            { emoji: '❤️', price: 10 }, { emoji: '😂', price: 15 }, { emoji: '👍', price: 5 },
+            { emoji: '🔥', price: 50 }, { emoji: '👏', price: 20 }, { emoji: '😍', price: 25 },
+            { emoji: '🎉', price: 100 }, { emoji: '💎', price: 500 }, { emoji: '🚀', price: 1000 },
+            { emoji: '💯', price: 200 }, { emoji: '🤩', price: 30 }, { emoji: '💰', price: 750 }
+        ];
+
+        // --- دوال مساعدة ---
+        function updateUI() {
+            if (currentUser) {
+                headerUsername.textContent = currentUser.username;
+                headerAvatar.src = currentUser.avatar;
+                userCoinsDisplay.textContent = currentUser.coins.toLocaleString('ar-EG');
+                userWalletDisplay.textContent = currentUser.wallet.toLocaleString('ar-EG');
+            }
+        }
+
+        function calculateHarvest(supports) {
+            if (!supports) return 0;
+            return Object.values(supports).reduce((total, support) => total + support.price, 0);
+        }
+
+        function renderPosts(snapshot) {
+            postsContainer.innerHTML = '';
+            const postsArray = [];
+            snapshot.forEach(childSnapshot => {
+                const post = childSnapshot.val();
+                post.id = childSnapshot.key;
+                postsArray.push(post);
+            });
+            
+            // ترتيب المنشورات من الأحدث إلى الأقدم
+            postsArray.sort((a, b) => b.timestamp - a.timestamp);
+            
+            postsArray.forEach(post => {
+                const postId = post.id;
+                const harvestValue = calculateHarvest(post.supports);
+
+                let mediaHtml = '';
+                if (post.mediaUrl) {
+                    if (post.mediaType === 'image') {
+                        mediaHtml = `<img src="${post.mediaUrl}" alt="Post Image" class="post-media">`;
+                    } else if (post.mediaType === 'video') {
+                        mediaHtml = `<video src="${post.mediaUrl}" controls class="post-media"></video>`;
+                    }
+                }
+
+                let supportDisplayHtml = '';
+                if (post.supports && Object.keys(post.supports).length > 0) {
+                    supportDisplayHtml = `<div class="support-display">${Object.values(post.supports).map(s => `<span>${s.emoji}</span>`).join('')}</div>`;
+                }
+
+                const isOwner = currentUser && post.username === currentUser.username;
+
+                const postElement = document.createElement('div');
+                postElement.className = 'post';
+                postElement.innerHTML = `
+                    <div class="post-header">
+                        <img src="${post.avatar}" alt="${post.username}" class="post-avatar">
+                        <div>
+                            <div class="post-username">${post.username}</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>${post.caption}</p>
+                        ${mediaHtml}
+                    </div>
+                    <div class="post-footer">
+                        <div class="post-actions">
+                            <button class="support-btn" data-post-id="${postId}">
+                                <i class="fas fa-hand-holding-heart"></i> دعم
+                            </button>
+                            ${isOwner ? `<button class="harvest-btn" data-post-id="${postId}" data-harvest="${harvestValue}">
+                                <i class="fas fa-wheat-awn"></i> المحصول (${harvestValue})
+                            </button>` : ''}
+                        </div>
+                        ${supportDisplayHtml}
+                    </div>
+                `;
+                postsContainer.appendChild(postElement);
+            });
+
+            // إضافة مستمعي الأحداث للأزرار الجديدة
+            document.querySelectorAll('.support-btn').forEach(btn => {
+                btn.addEventListener('click', handleSupportButtonClick);
+            });
+            document.querySelectorAll('.harvest-btn').forEach(btn => {
+                btn.addEventListener('click', handleHarvestButtonClick);
+            });
+        }
+        
+        function renderWalletPosts(snapshot) {
+            walletPostsContainer.innerHTML = '';
+            let totalEarnings = 0;
+            snapshot.forEach(childSnapshot => {
+                const post = childSnapshot.val();
+                const postId = childSnapshot.key;
+                const harvestValue = calculateHarvest(post.supports);
+                if (harvestValue > 0) {
+                    totalEarnings += harvestValue;
+                    const postItem = document.createElement('div');
+                    postItem.className = 'wallet-post-item';
+                    postItem.innerHTML = `
+                        <div class="post-info">
+                            <strong>${post.caption.substring(0, 30)}...</strong>
+                            <p>الدعم: ${harvestValue} عملة</p>
+                        </div>
+                        <button class="withdraw-btn" data-post-id="${postId}" data-amount="${harvestValue}">
+                            سحب
+                        </button>
+                    `;
+                    walletPostsContainer.appendChild(postItem);
+                }
+            });
+            walletTotalEarnings.textContent = totalEarnings.toLocaleString('ar-EG');
+
+            // إضافة مستمعي الأحداث لأزرار السحب
+            document.querySelectorAll('.withdraw-btn').forEach(btn => {
+                btn.addEventListener('click', handleWithdrawClick);
+            });
+        }
+
+        function renderMessages(snapshot) {
+            chatMessages.innerHTML = '';
+            const messagesArray = [];
+            snapshot.forEach(childSnapshot => {
+                const message = childSnapshot.val();
+                message.id = childSnapshot.key;
+                messagesArray.push(message);
+            });
+            
+            // ترتيب الرسائل من الأقدم إلى الأحدث
+            messagesArray.sort((a, b) => a.timestamp - b.timestamp);
+            
+            messagesArray.forEach(message => {
+                const isOwn = currentUser && message.username === currentUser.username;
+                
+                let mediaHtml = '';
+                if (message.type === 'image' && message.mediaUrl) {
+                    mediaHtml = `<img src="${message.mediaUrl}" alt="Image" class="message-media">`;
+                } else if (message.type === 'audio' && message.mediaUrl) {
+                    mediaHtml = `<audio src="${message.mediaUrl}" controls class="message-audio"></audio>`;
+                }
+                
+                const messageElement = document.createElement('div');
+                messageElement.className = `message ${isOwn ? 'own' : ''}`;
+                messageElement.innerHTML = `
+                    <img src="${message.avatar}" alt="${message.username}" class="message-avatar">
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-username">${message.username}</span>
+                            <span class="message-time">${formatTime(message.timestamp)}</span>
+                        </div>
+                        <div class="message-text">${message.text || ''}</div>
+                        ${mediaHtml}
+                        <div class="message-coins">
+                            <i class="fas fa-coins"></i> +10
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(messageElement);
+            });
+            
+            // التمرير إلى آخر رسالة
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function formatTime(timestamp) {
+            if (!timestamp) return '';
+            const date = new Date(timestamp);
+            return date.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        }
+        
+        function updateRecordingTime() {
+            if (!recordingStartTime) return;
+            const elapsed = Math.floor((Date.now() - recordingStartTime) / 1000);
+            const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+            const seconds = (elapsed % 60).toString().padStart(2, '0');
+            recordingTime.textContent = `${minutes}:${seconds}`;
+        }
+        
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+                audioChunks = [];
+                
+                mediaRecorder.addEventListener("dataavailable", event => {
+                    audioChunks.push(event.data);
+                });
+                
+                mediaRecorder.addEventListener("stop", () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    sendAudioMessage(audioBlob);
+                    stream.getTracks().forEach(track => track.stop());
+                });
+                
+                mediaRecorder.start();
+                recordingStartTime = Date.now();
+                recordingInterval = setInterval(updateRecordingTime, 1000);
+                isRecording = true;
+                
+                recordBtn.classList.add('recording');
+                recordBtn.innerHTML = '<i class="fas fa-stop"></i>';
+                recordingTime.style.display = 'block';
+            } catch (err) {
+                console.error("Error accessing microphone:", err);
+                alert("لا يمكن الوصول إلى الميكروفون. يرجى التحقق من إعدادات الخصوصية.");
+            }
+        }
+        
+        function stopRecording() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                isRecording = false;
+                
+                clearInterval(recordingInterval);
+                recordBtn.classList.remove('recording');
+                recordBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                recordingTime.style.display = 'none';
+                recordingTime.textContent = '00:00';
+            }
+        }
+        
+        function sendTextMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            
+            const message = {
+                username: currentUser.username,
+                avatar: currentUser.avatar,
+                text: text,
+                type: 'text',
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            messagesRef.push(message);
+            chatInput.value = '';
+            
+            // إضافة 10 عملات للمستخدم
+            addCoinsToUser(10);
+        }
+        
+        function sendImageMessage(file) {
+            if (!file) return;
+            
+            const storageRef = storage.ref(`chat/${Date.now()}_${file.name}`);
+            const uploadTask = storageRef.put(file);
+            
+            uploadTask.on('state_changed', 
+                (snapshot) => {
+                    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                    console.log('Upload is ' + progress + '% done');
+                },
+                (error) => {
+                    console.error("Error uploading image:", error);
+                    alert("حدث خطأ أثناء رفع الصورة");
+                },
+                () => {
+                    uploadTask.snapshot.ref.getDownloadURL().then((downloadURL) => {
+                        const message = {
+                            username: currentUser.username,
+                            avatar: currentUser.avatar,
+                            text: '',
+                            mediaUrl: downloadURL,
+                            type: 'image',
+                            timestamp: firebase.database.ServerValue.TIMESTAMP
+                        };
+                        
+                        messagesRef.push(message);
+                        
+                        // إضافة 10 عملات للمستخدم
+                        addCoinsToUser(10);
+                    });
+                }
+            );
+        }
+        
+        function sendAudioMessage(blob) {
+            const storageRef = storage.ref(`chat/${Date.now()}_audio.webm`);
+            const uploadTask = storageRef.put(blob);
+            
+            uploadTask.on('state_changed', 
+                (snapshot) => {
+                    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                    console.log('Upload is ' + progress + '% done');
+                },
+                (error) => {
+                    console.error("Error uploading audio:", error);
+                    alert("حدث خطأ أثناء رفع الصوت");
+                },
+                () => {
+                    uploadTask.snapshot.ref.getDownloadURL().then((downloadURL) => {
+                        const message = {
+                            username: currentUser.username,
+                            avatar: currentUser.avatar,
+                            text: '',
+                            mediaUrl: downloadURL,
+                            type: 'audio',
+                            timestamp: firebase.database.ServerValue.TIMESTAMP
+                        };
+                        
+                        messagesRef.push(message);
+                        
+                        // إضافة 10 عملات للمستخدم
+                        addCoinsToUser(10);
+                    });
+                }
+            );
+        }
+        
+        function addCoinsToUser(amount) {
+            if (!currentUser) return;
+            
+            const userRef = usersRef.child(currentUser.username);
+            userRef.transaction((user) => {
+                if (user) {
+                    user.coins = (user.coins || 0) + amount;
+                }
+                return user;
+            }).then(() => {
+                if (currentUser) {
+                    currentUser.coins += amount;
+                    updateUI();
+                }
+            });
+        }
+        
+        function updateOnlineUsersCount(snapshot) {
+            onlineCount.textContent = snapshot.numChildren();
+        }
+
+        // --- معالجات الأحداث ---
+
+        // معاينة الصورة الشخصية عند اختيارها
+        avatarInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    avatarPreview.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // تسجيل الدخول
+        loginBtn.addEventListener('click', () => {
+            const username = usernameInput.value.trim();
+            if (!username) {
+                alert('الرجاء إدخال اسم مستخدم.');
+                return;
+            }
+
+            const userRef = usersRef.child(username);
+            userRef.once('value', (snapshot) => {
+                if (snapshot.exists()) {
+                    currentUser = snapshot.val();
+                } else {
+                    const initialCoins = username.toLowerCase() === 'sam-pls' ? 6000000000 : 1000;
+                    currentUser = {
+                        username: username,
+                        avatar: avatarPreview.src,
+                        coins: initialCoins,
+                        wallet: 0 // المحفظة تبدأ من الصفر
+                    };
+                    userRef.set(currentUser);
+                }
+                saveUserAvatarToStorage();
+                updateUI();
+                loginContainer.style.display = 'none';
+                mainApp.style.display = 'flex';
+                
+                // إضافة المستخدم إلى قائمة المستخدمين المتصلين
+                const onlineUserRef = onlineUsersRef.child(username);
+                onlineUserRef.set({
+                    username: username,
+                    lastSeen: firebase.database.ServerValue.TIMESTAMP
+                });
+                
+                // إزالة المستخدم عند إغلاق الصفحة
+                window.addEventListener('beforeunload', () => {
+                    onlineUserRef.remove();
+                });
+            });
+        });
+
+        // دالة لرفع الصورة الشخصية وتحديث الرابط في قاعدة البيانات
+        function saveUserAvatarToStorage() {
+            const file = avatarInput.files[0];
+            if (file) {
+                const storageRef = storage.ref(`avatars/${currentUser.username}`);
+                const uploadTask = storageRef.put(file);
+                uploadTask.on('state_changed', 
+                    (snapshot) => {}, 
+                    (error) => { console.error("Error uploading avatar:", error); }, 
+                    () => {
+                        uploadTask.snapshot.ref.getDownloadURL().then((downloadURL) => {
+                            currentUser.avatar = downloadURL;
+                            usersRef.child(currentUser.username).update({ avatar: downloadURL });
+                            updateUI();
+                        });
+                    }
+                );
+            }
+        }
+
+        // تسجيل الخروج
+        logoutBtn.addEventListener('click', () => {
+            // إزالة المستخدم من قائمة المتصلين
+            if (currentUser) {
+                onlineUsersRef.child(currentUser.username).remove();
+            }
+            
+            currentUser = null;
+            loginContainer.style.display = 'flex';
+            mainApp.style.display = 'none';
+            usernameInput.value = '';
+            postCaption.value = '';
+            fileNameSpan.textContent = 'لم يتم اختيار ملف';
+        });
+
+        // اختيار ملف الوسائط
+        mediaInput.addEventListener('change', (e) => {
+            mediaFile = e.target.files[0];
+            if (mediaFile) {
+                fileNameSpan.textContent = mediaFile.name;
+            } else {
+                fileNameSpan.textContent = 'لم يتم اختيار ملف';
+            }
+        });
+
+        // نشر منشور جديد
+        publishBtn.addEventListener('click', () => {
+            const caption = postCaption.value.trim();
+            if (!caption && !mediaFile) {
+                alert('الرجاء كتابة شيء أو اختيار ملف للنشر.');
+                return;
+            }
+            
+            publishBtn.disabled = true;
+            publishBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري النشر...';
+
+            const newPost = {
+                username: currentUser.username,
+                avatar: currentUser.avatar,
+                caption: caption,
+                mediaUrl: null,
+                mediaType: null,
+                supports: {},
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+
+            if (mediaFile) {
+                const storageRef = storage.ref(`posts/${Date.now()}_${mediaFile.name}`);
+                const uploadTask = storageRef.put(mediaFile);
+                uploadTask.on('state_changed', 
+                    (snapshot) => {
+                        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                        console.log('Upload is ' + progress + '% done');
+                    },
+                    (error) => {
+                        console.error("Error uploading media:", error);
+                        alert("حدث خطأ أثناء رفع الملف");
+                        publishBtn.disabled = false;
+                        publishBtn.innerHTML = '<i class="fas fa-paper-plane"></i> نشر';
+                    },
+                    () => {
+                        uploadTask.snapshot.ref.getDownloadURL().then((downloadURL) => {
+                            newPost.mediaUrl = downloadURL;
+                            newPost.mediaType = mediaFile.type.startsWith('image/') ? 'image' : 'video';
+                            postsRef.push(newPost);
+                            resetPublishForm();
+                        });
+                    }
+                );
+            } else {
+                postsRef.push(newPost);
+                resetPublishForm();
+            }
+        });
+        
+        function resetPublishForm() {
+            postCaption.value = '';
+            mediaInput.value = '';
+            fileNameSpan.textContent = 'لم يتم اختيار ملف';
+            mediaFile = null;
+            publishBtn.disabled = false;
+            publishBtn.innerHTML = '<i class="fas fa-paper-plane"></i> نشر';
+        }
+
+        // فتح نافذة الدعم
+        function handleSupportButtonClick(e) {
+            const postId = e.currentTarget.getAttribute('data-post-id');
+            supportModal.style.display = 'block';
+            supportModal.setAttribute('data-post-id', postId);
+        }
+        
+        // فتح نافذة المحصول
+        function handleHarvestButtonClick(e) {
+            const postId = e.currentTarget.getAttribute('data-post-id');
+            const harvestValue = e.currentTarget.getAttribute('data-harvest');
+            
+            // عرض التفاعلات
+            const postRef = postsRef.child(postId);
+            postRef.child('supports').once('value', (snapshot) => {
+                harvestSupportsContainer.innerHTML = '';
+                if(snapshot.exists()) {
+                    Object.values(snapshot.val()).forEach(s => {
+                        harvestSupportsContainer.innerHTML += `<span>${s.emoji}</span>`;
+                    });
+                } else {
+                    harvestSupportsContainer.innerHTML = '<p>لا توجد تفاعلات بعد.</p>';
+                }
+            });
+            
+            // عرض الإجمالي
+            harvestTotalCoins.innerHTML = `${parseInt(harvestValue).toLocaleString('ar-EG')} <i class="fas fa-coins"></i>`;
+            
+            harvestModal.style.display = 'block';
+        }
+
+        // فتح نافذة المحفظة
+        walletBtn.addEventListener('click', () => {
+            walletModal.style.display = 'block';
+            postsRef.orderByChild('username').equalTo(currentUser.username).once('value', (snapshot) => {
+                renderWalletPosts(snapshot);
+            });
+        });
+
+        // إغلاق جميع النوافذ المنبثقة
+        modalCloseBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.target.closest('.modal').style.display = 'none';
+            });
+        });
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        // عرض عناصر الدعم في النافذة المنبثقة
+        supportItems.forEach(item => {
+            const itemElement = document.createElement('div');
+            itemElement.className = 'support-item';
+            itemElement.innerHTML = `
+                <div class="emoji">${item.emoji}</div>
+                <div class="price">${item.price} <i class="fas fa-coins"></i></div>
+            `;
+            itemElement.addEventListener('click', () => handleSupportPurchase(item));
+            supportItemsContainer.appendChild(itemElement);
+        });
+
+        // شراء عنصر دعم
+        function handleSupportPurchase(item) {
+            const postId = supportModal.getAttribute('data-post-id');
+            const postRef = postsRef.child(postId);
+            const userRef = usersRef.child(currentUser.username);
+
+            postRef.once('value', (postSnapshot) => {
+                const post = postSnapshot.val();
+                if (!post) return;
+
+                const isSamPls = currentUser.username.toLowerCase() === 'sam-pls';
+                const isSupportingSelf = post.username === currentUser.username;
+
+                if (isSamPls) {
+                    // المستخدم sam-pls يمكنه الدعم بلا حدود
+                    postRef.child('supports').push(item);
+                    supportModal.style.display = 'none';
+                } else if (isSupportingSelf) {
+                    // لا يمكن دعم منشوراتك الخاصة إلا إذا كنت sam-pls
+                    alert('لا يمكنك دعم منشوراتك الخاصة!');
+                    supportModal.style.display = 'none';
+                } else if (currentUser.coins >= item.price) {
+                    // للمستخدمين العاديين، تحقق من الرصيد
+                    userRef.transaction((user) => {
+                        if (user) {
+                            user.coins -= item.price;
+                        }
+                        return user;
+                    }).then(() => {
+                        postRef.child('supports').push(item);
+                        supportModal.style.display = 'none';
+                        currentUser.coins -= item.price;
+                        updateUI();
+                    });
+                } else {
+                    alert('رصيدك من العملات لا يكفي لشراء هذا الرمز.');
+                }
+            });
+        }
+        
+        // سحب الأرباح من المحفظة
+        function handleWithdrawClick(e) {
+            const postId = e.target.getAttribute('data-post-id');
+            const amount = parseInt(e.target.getAttribute('data-amount'));
+            
+            if (amount <= 0) return;
+            
+            if (confirm(`هل أنت متأكد من سحب ${amount} عملة إلى رصيدك؟`)) {
+                e.target.disabled = true;
+                e.target.textContent = 'جاري السحب...';
+                
+                const postRef = postsRef.child(postId);
+                const userRef = usersRef.child(currentUser.username);
+                
+                // 1. إضافة المبلغ إلى رصيد العملات
+                userRef.transaction((user) => {
+                    if (user) {
+                        user.coins += amount;
+                        user.wallet -= amount; // إنقاصه من المحفظة الإجمالية
+                    }
+                    return user;
+                }).then(() => {
+                    // 2. مسح الدعم من المنشور
+                    postRef.child('supports').set({}).then(() => {
+                        alert(`تم سحب ${amount} عملة بنجاح!`);
+                        e.target.closest('.wallet-post-item').style.opacity = '0.5';
+                        e.target.textContent = 'تم السحب';
+                        currentUser.coins += amount;
+                        updateUI();
+                        // تحديث المحفظة
+                        postsRef.orderByChild('username').equalTo(currentUser.username).once('value', (snapshot) => {
+                            renderWalletPosts(snapshot);
+                        });
+                    });
+                });
+            }
+        }
+        
+        // أحداث الدردشة
+        sendBtn.addEventListener('click', () => {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                sendTextMessage();
+            }
+        });
+        
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendTextMessage();
+            }
+        });
+        
+        recordBtn.addEventListener('click', () => {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        });
+        
+        chatImageBtn.addEventListener('click', () => {
+            chatImageInput.click();
+        });
+        
+        chatImageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                sendImageMessage(file);
+                chatImageInput.value = ''; // إعادة تعيين قيمة الإدخال
+            }
+        });
+
+        // --- الاستماع للتغييرات في قاعدة البيانات ---
+        postsRef.on('value', (snapshot) => {
+            renderPosts(snapshot);
+        });
+        
+        messagesRef.limitToLast(50).on('value', (snapshot) => {
+            renderMessages(snapshot);
+        });
+        
+        onlineUsersRef.on('value', updateOnlineUsersCount);
+
+        usersRef.child(currentUser ? currentUser.username : 'dummy').on('value', (snapshot) => {
+            if (currentUser && snapshot.exists()) {
+                currentUser = snapshot.val();
+                updateUI();
+            }
+        });
+
+    });
+</script>
+
+</body>
+</html>
